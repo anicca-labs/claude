@@ -143,6 +143,18 @@
         "-y",
         "chrome-devtools-mcp@1.10.1"
       ]
+    },
+    "openrouter": {
+      "type": "stdio",
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/mcp-run.sh",
+      "args": [
+        "--keys",
+        "OPENROUTER_MCP_API_KEY",
+        "--",
+        "bash",
+        "-c",
+        "h=\"Authorization:Bearer \"'$''{OPENROUTER_MCP_API_KEY}'; exec npx -y mcp-remote@0.14.3 https://mcp.openrouter.ai/mcp --header \"$h\""
+      ]
     }
   }
 }
